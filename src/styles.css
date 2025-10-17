@@ -73,7 +73,7 @@ body {
 
 .board-row:after {
   clear: both;
-  content: '';
+  content: "";
   display: table;
 }
 
@@ -87,4 +87,20 @@ body {
 
 .game-info {
   margin-left: 20px;
+}
+
+/* Highlight winning squares */
+.square.winning {
+  background: #ffeb3b; /* yellow highlight */
+  border-color: #fbc02d;
+}
+
+/* Status variants */
+.status.winner {
+  font-weight: bold;
+  color: #2e7d32; /* green */
+}
+.status.draw {
+  font-weight: bold;
+  color: #c62828; /* red */
 }

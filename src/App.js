@@ -34,10 +34,13 @@ function Board({ xIsNext, squares, onPlay }) {
   const isDraw = !winner && squares.every((sq) => sq !== null);
 
   let status;
+  let statusClass = "";
   if (winner) {
     status = "Winner: " + winner;
+    statusClass = "winner";
   } else if (isDraw) {
     status = "Draw: no winner";
+    statusClass = "draw";
   } else {
     status = "Next player: " + (xIsNext ? "X" : "O");
   }
@@ -67,7 +70,7 @@ function Board({ xIsNext, squares, onPlay }) {
 
   return (
     <>
-      <div className="status">{status}</div>
+      <div className={`status ${statusClass}`}>{status}</div>
       {rows}
     </>
   );
@@ -97,20 +100,22 @@ export default function Game() {
   }
 
   const moves = history.map((entry, move) => {
-    let description;
-    if (move > 0) {
-      // entry.location is an index 0-8; convert to (row, col) 1-based
+    // Compute coordinate text once (null-safe). entry.location is an index 0-8
+    let coordText = "";
+    if (move > 0 && entry.location != null) {
       const loc = entry.location;
       const row = Math.floor(loc / 3) + 1;
       const col = (loc % 3) + 1;
-      description = `Go to move #${move} (${row}, ${col})`;
-    } else {
-      description = "Go to game start";
+      coordText = ` (${row}, ${col})`;
     }
+
+    const description =
+      move > 0 ? `Go to move #${move}${coordText}` : "Go to game start";
+
     return (
       <li key={move}>
         {move === currentMove ? (
-          <span>You are at move #{move}</span>
+          <span>{`You are at move #${move}${coordText}`}</span>
         ) : (
           <button onClick={() => jumpTo(move)}>{description}</button>
         )}
